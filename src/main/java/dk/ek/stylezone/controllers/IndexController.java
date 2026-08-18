@@ -2,12 +2,14 @@ package dk.ek.stylezone.controllers;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.servlet.ModelAndView;
 
 @RestController
 public class IndexController {
 
     @GetMapping("/")
-    public String welcome() {
-        return "Welcome to the countries website!";
+    public ModelAndView index() {
+        ModelAndView mav = new ModelAndView("index");
+        return mav;
     }
 }
