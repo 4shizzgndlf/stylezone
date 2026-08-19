@@ -1,0 +1,103 @@
+<nav th:fragment="navbar" class="navbar">
+  <div class="navbar-container">
+
+    <!-- LOGO -->
+    <a th:href="@{/}" class="navbar-logo">
+      <img th:src="@{/images/stylezonelogoSvg.png}"
+           alt="Stylezone Frisørsalon">
+    </a>
+
+    <!-- DESKTOP NAVIGATION -->
+    <div class="navbar-links">
+      <a th:href="@{/}" class="nav-link">Forside</a>
+      <a th:href="@{/priser}" class="nav-link">Priser</a>
+      <a th:href="@{/booking}" class="nav-link">Book tid</a>
+      <a th:href="@{/shop}" class="nav-link">Shop</a>
+      <a th:href="@{/galleri}" class="nav-link">Galleri</a>
+      <a th:href="@{/om-os}" class="nav-link">Om os</a>
+      <a th:href="@{/kontakt}" class="nav-link">Kontakt</a>
+    </div>
+
+    <!-- LOGIN / LOGOUT -->
+    <div class="navbar-actions">
+
+      <div class="navbar-icons" aria-label="Hurtige genveje">
+        <a th:href="@{/cart}" class="nav-icon" aria-label="Indkøbskurv">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 4h2l2.1 10.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 1.9-1.4L20 8H6.1" />
+            <circle cx="9.5" cy="19" r="1" />
+            <circle cx="17" cy="19" r="1" />
+          </svg>
+        </a>
+
+        <a th:href="@{/account}" class="nav-icon" aria-label="Min konto">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="3.5" />
+            <path d="M4.5 20c.9-3.7 3.6-5.5 7.5-5.5s6.6 1.8 7.5 5.5" />
+          </svg>
+        </a>
+
+        <a th:href="@{/wishlist}" class="nav-icon" aria-label="Ønskeliste">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.8 8.7c0 5-8.8 10.3-8.8 10.3S3.2 13.7 3.2 8.7A4.7 4.7 0 0 1 12 6.5a4.7 4.7 0 0 1 8.8 2.2Z" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- Show when NOT logged in -->
+      <a th:if="${session.user == null}"
+         th:href="@{/login}"
+         class="login-btn">
+        Log ind
+      </a>
+
+      <!-- Show when logged in -->
+      <a th:if="${session.user != null}"
+         th:href="@{/logout}"
+         class="login-btn logout-btn">
+        Log ud
+      </a>
+
+    </div>
+
+    <!-- MOBILE MENU BUTTON -->
+    <button class="hamburger"
+            id="hamburger"
+            type="button"
+            aria-label="Åbn menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+  </div>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+
+    <a th:href="@{/}">Forside</a>
+    <a th:href="@{/priser}">Priser</a>
+    <a th:href="@{/booking}">Book tid</a>
+    <a th:href="@{/shop}">Shop</a>
+    <a th:href="@{/galleri}">Galleri</a>
+    <a th:href="@{/om-os}">Om os</a>
+    <a th:href="@{/kontakt}">Kontakt</a>
+
+    <div class="mobile-login">
+
+      <a th:if="${session.user == null}"
+         th:href="@{/login}"
+         class="login-btn">
+        Log ind
+      </a>
+
+      <a th:if="${session.user != null}"
+         th:href="@{/logout}"
+         class="login-btn logout-btn">
+        Log ud
+      </a>
+
+    </div>
+
+  </div>
+</nav>

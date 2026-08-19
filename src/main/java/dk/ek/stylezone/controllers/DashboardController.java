@@ -19,9 +19,7 @@ public class DashboardController {
     @GetMapping("/dashboard")
     public ModelAndView dashboard() {
         ModelAndView mav = new ModelAndView("dashboard");
-
         Map<Integer, User> users = service.getAllUsers();
-
         mav.addObject("users", users.values());
         return mav;
     }
