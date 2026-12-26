@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="da">
+<head><base href="../src/main/resources/static/">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8">
+    <title>Stylezone</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+    
+    
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Sekuya&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+          rel="stylesheet">
+</head>
+<body class="home" id="top">
+<nav th:fragment="navbar" class="navbar">
+  <div class="navbar-container">
+
+    <!-- LOGO -->
+    <a href="" class="navbar-logo">
+      <img src="images/stylezonelogoSvg.png"
+           alt="Stylezone Frisørsalon">
+    </a>
+
+    <!-- DESKTOP NAVIGATION -->
+    <div class="navbar-links">
+      <a href="" class="nav-link">Forside</a>
+      <a th:href="@{/} + '#priser'" class="nav-link">Priser</a>
+      <a href="booking" class="nav-link">Book tid</a>
+      <a href="shop" class="nav-link">Shop</a>
+      <a href="galleri" class="nav-link">Galleri</a>
+      <a href="om-os" class="nav-link">Om os</a>
+      <a href="kontakt" class="nav-link">Kontakt</a>
+    </div>
+
+    <!-- LOGIN / LOGOUT -->
+    <div class="navbar-actions">
+
+      <div class="navbar-icons" aria-label="Hurtige genveje">
+        <button type="button" class="nav-icon cart-open" aria-label="Indkøbskurv" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 4h2l2.1 10.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 1.9-1.4L20 8H6.1" />
+            <circle cx="9.5" cy="19" r="1" />
+            <circle cx="17" cy="19" r="1" />
+          </svg>
+          <span class="cart-count" hidden></span>
+        </button>
+
+        <a href="account" class="nav-icon" aria-label="Min konto">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="3.5" />
+            <path d="M4.5 20c.9-3.7 3.6-5.5 7.5-5.5s6.6 1.8 7.5 5.5" />
+          </svg>
+        </a>
+
+        <a href="wishlist" class="nav-icon" aria-label="Ønskeliste">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.8 8.7c0 5-8.8 10.3-8.8 10.3S3.2 13.7 3.2 8.7A4.7 4.7 0 0 1 12 6.5a4.7 4.7 0 0 1 8.8 2.2Z" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- Show when NOT logged in -->
+      <a th:if="${!signedIn}"
+         href="login"
+         class="login-btn">
+        Log ind
+      </a>
+
+      <!-- Show when logged in -->
+      
+
+    </div>
+
+    <!-- MOBILE MENU BUTTON -->
+    <button class="hamburger"
+            id="hamburger"
+            type="button"
+            aria-label="Åbn menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+  </div>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+
+    <a href="">Forside</a>
+    <a th:href="@{/} + '#priser'">Priser</a>
+    <a href="booking">Book tid</a>
+    <a href="shop">Shop</a>
+    <a href="galleri">Galleri</a>
+    <a href="om-os">Om os</a>
+    <a href="kontakt">Kontakt</a>
+
+    <button type="button" class="cart-open" aria-haspopup="dialog">Indkøbskurv <span class="cart-count"></span></button>
+    <div class="mobile-login">
+
+      <a th:if="${!signedIn}"
+         href="login"
+         class="login-btn">
+        Log ind
+      </a>
+
+      
+
+    </div>
+
+  </div>
+  <dialog class="cart-dialog" aria-label="Indkøbskurv">
+    
+    <h2>Indkøbskurv</h2>
+    <div class="cart-items"></div>
+    <strong aria-live="polite"></strong>
+  </dialog>
+</nav>
+
+<main>
+    <section class="salon" aria-label="Stylezone på Frederiksberg" aria-roledescription="billedserie">
+        <video class="scene current" muted playsinline preload="metadata"
+               poster="images/front.jpg" src="images/front.mp4"
+               aria-label="Style Zones facade på Vesterbrogade"></video>
+        <video class="scene" muted playsinline preload="metadata"
+               poster="images/inside.jpg" src="images/inside.mp4"
+               aria-label="Frisørerne på arbejde i salonen" aria-hidden="true"></video>
+        <div class="salon-copy">
+            <h1>Stylezone Frisørsalon</h1>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Style+Zone+Vesterbrogade+175+1800+Frederiksberg+C">Find vej</a>
+            <a href="account">Min konto</a>
+        </div>
+        <div class="scene-controls" hidden>
+            <button type="button" aria-label="Vis facaden" aria-pressed="true">01</button>
+            <button type="button" aria-label="Vis salonen" aria-pressed="false">02</button>
+            <button type="button" aria-label="Sæt på pause">Ⅱ</button>
+        </div>
+    </section>
+    <div class="salon-divider" id="salon">
+        <address>Vesterbrogade 175, 1800 Frederiksberg C</address>
+        <svg aria-hidden="true" width="32" height="32" viewBox="0 0 56 56" fill="currentColor">
+            <path d="M1 1 32 31Q37 37 46 38A9 9 0 1 1 37 47Q35 38 28 34L22 29Q13 21 1 1Z"/>
+            <path d="M55 1 24 31Q19 37 10 38A9 9 0 1 0 19 47Q21 38 28 34L34 29Q43 21 55 1Z"/>
+            <g fill="white">
+                <circle cx="10" cy="47" r="5.6"/>
+                <circle cx="46" cy="47" r="5.6"/>
+                <circle cx="28" cy="32" r="1.5"/>
+            </g>
+        </svg>
+    </div>
+    <section th:fragment="products" class="products" aria-labelledby="products-heading" aria-roledescription="karrusel">
+    <header>
+        <h2 id="products-heading">Udvalgte produkter</h2>
+        <div class="product-controls">
+            <button type="button" aria-label="Forrige produkter">←</button>
+            <span aria-live="polite" aria-atomic="true"></span>
+            <button type="button" aria-label="Næste produkter">→</button>
+        </div>
+    </header>
+    <div class="product-track">
+        <div class="product-tile">
+            <button type="button" class="product" aria-haspopup="dialog" data-description="Mat finish og stærkt hold til korte frisurer.">
+                <span class="packshot pack-0" aria-hidden="true"></span>
+                <strong>Matte Clay</strong>
+                <span>169 kr.</span>
+            </button>
+            <button type="button" class="login-btn add-cart" aria-label="Tilføj til kurv – Matte Clay">Tilføj til kurv</button>
+        </div>
+        <div class="product-tile">
+            <button type="button" class="product" aria-haspopup="dialog" data-description="Giver håret struktur og let volumen.">
+                <span class="packshot pack-1" aria-hidden="true"></span>
+                <strong>Sea Salt Spray</strong>
+                <span>149 kr.</span>
+            </button>
+            <button type="button" class="login-btn add-cart" aria-label="Tilføj til kurv – Sea Salt Spray">Tilføj til kurv</button>
+        </div>
+        <div class="product-tile">
+            <button type="button" class="product" aria-haspopup="dialog" data-description="Blødgørende olie til skæg og hud.">
+                <span class="packshot pack-2" aria-hidden="true"></span>
+                <strong>Beard Oil</strong>
+                <span>189 kr.</span>
+            </button>
+            <button type="button" class="login-btn add-cart" aria-label="Tilføj til kurv – Beard Oil">Tilføj til kurv</button>
+        </div>
+        <div class="product-tile">
+            <button type="button" class="product" aria-haspopup="dialog" data-description="Let stylingcreme med fleksibelt hold.">
+                <span class="packshot pack-3" aria-hidden="true"></span>
+                <strong>Styling Cream</strong>
+                <span>159 kr.</span>
+            </button>
+            <button type="button" class="login-btn add-cart" aria-label="Tilføj til kurv – Styling Cream">Tilføj til kurv</button>
+        </div>
+        <div class="product-tile">
+            <button type="button" class="product" aria-haspopup="dialog" data-description="Mild rens til hår og hovedbund.">
+                <span class="packshot pack-4" aria-hidden="true"></span>
+                <strong>Shampoo</strong>
+                <span>179 kr.</span>
+            </button>
+            <button type="button" class="login-btn add-cart" aria-label="Tilføj til kurv – Shampoo">Tilføj til kurv</button>
+        </div>
+        <div class="product-tile">
+            <button type="button" class="product" aria-haspopup="dialog" data-description="Klassisk styling med glans og formbart hold.">
+                <span class="packshot pack-5" aria-hidden="true"></span>
+                <strong>Pomade</strong>
+                <span>169 kr.</span>
+            </button>
+            <button type="button" class="login-btn add-cart" aria-label="Tilføj til kurv – Pomade">Tilføj til kurv</button>
+        </div>
+        <div class="product-tile">
+            <button type="button" class="product" aria-haspopup="dialog" data-description="Fikserer frisuren med en fin spray.">
+                <span class="packshot pack-6" aria-hidden="true"></span>
+                <strong>Hair Spray</strong>
+                <span>149 kr.</span>
+            </button>
+            <button type="button" class="login-btn add-cart" aria-label="Tilføj til kurv – Hair Spray">Tilføj til kurv</button>
+        </div>
+        <div class="product-tile">
+            <button type="button" class="product" aria-haspopup="dialog" data-description="Plejende balsam, der gør håret lettere at rede ud.">
+                <span class="packshot pack-7" aria-hidden="true"></span>
+                <strong>Conditioner</strong>
+                <span>179 kr.</span>
+            </button>
+            <button type="button" class="login-btn add-cart" aria-label="Tilføj til kurv – Conditioner">Tilføj til kurv</button>
+        </div>
+    </div>
+    <dialog aria-labelledby="product-name">
+        <form method="dialog"><button aria-label="Luk">×</button></form>
+        <div class="packshot"></div>
+        <h3 id="product-name"></h3>
+        <p></p>
+        <strong></strong>
+    </dialog>
+</section>
+
+    <section id="priser" class="prices" aria-labelledby="price-title">
+        <div class="price-list">
+            <header>
+                <span>Stylezone Barbershop</span>
+                <h2 id="price-title">Priser</h2>
+            </header>
+            <dl>
+                <div>
+                    <dt>Herreklip</dt>
+                    <dd>300 kr.</dd>
+                </div>
+                <div>
+                    <dt>Herreklip med skæg
+                        <small>Skægtrimning +50 kr.</small>
+                    </dt>
+                    <dd>350 kr.</dd>
+                </div>
+            </dl>
+        </div>
+    </section>
+</main>
+<footer class="site-footer">
+    <div class="footer-columns">
+        <a href="#top" class="footer-logo">
+            <img src="images/stylezonelogoSvg.png" alt="Stylezone Frisørsalon – til forsiden">
+        </a>
+        <section>
+            <h2>Besøg salonen</h2>
+            <a href="#priser">Priser</a>
+            <a href="#salon">Se adresse</a>
+            <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Vesterbrogade+175+1800+Frederiksberg+C">Få rutevejledning ↗</a>
+        </section>
+        <section>
+            <h2>Åbningstider</h2>
+            <span>Hverdage 10:00–18:30</span>
+            <span>Lørdag 10:00–17:30</span>
+        </section>
+        <section>
+            <h2>Shop</h2>
+            <a href="#products-heading">Udvalgte produkter</a>
+            <button type="button" class="cart-open" aria-haspopup="dialog">Indkøbskurv</button>
+        </section>
+        <section>
+            <h2>Konto</h2>
+            <a th:if="${signedIn}" href="account">Min konto</a>
+            <form th:if="${signedIn}" th:action="@{/logout}" method="post">
+                <button type="submit">Log ud</button>
+            </form>
+            <a th:unless="${signedIn}" href="login">Log ind</a>
+            <a th:unless="${signedIn}" href="register">Opret bruger</a>
+        </section>
+    </div>
+    <div class="footer-bottom">
+        <small>© Stylezone Frisørsalon</small>
+        <a href="#top">Til toppen ↑</a>
+    </div>
+</footer>
+</body>
+</html>

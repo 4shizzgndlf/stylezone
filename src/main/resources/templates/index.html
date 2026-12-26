@@ -1,16 +1,97 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="da">
 <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta charset="UTF-8">
     <title>Stylezone</title>
     <link rel="stylesheet" th:href="@{css/style.css}">
     <script th:src="@{js/script.js}" defer></script>
+    <script th:src="@{/js/booking.js}" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Sekuya&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
           rel="stylesheet">
 </head>
-<body>
+<body class="home" id="top">
 <nav th:replace="fragments/navbar :: navbar"></nav>
+<main>
+    <section class="salon" aria-label="Stylezone på Frederiksberg" aria-roledescription="billedserie">
+        <video class="scene current" muted playsinline preload="metadata"
+               th:poster="@{/images/front.jpg}" th:src="@{/images/front.mp4}"
+               aria-label="Style Zones facade på Vesterbrogade"></video>
+        <video class="scene" muted playsinline preload="metadata"
+               th:poster="@{/images/inside.jpg}" th:src="@{/images/inside.mp4}"
+               aria-label="Frisørerne på arbejde i salonen" aria-hidden="true"></video>
+        <div class="salon-copy">
+            <h1>Stylezone Frisørsalon</h1>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Style+Zone+Vesterbrogade+175+1800+Frederiksberg+C">Find vej</a>
+            <a class="account-icon" th:href="@{/account}">Min konto<span th:if="${adminView}" class="order-badge" hidden></span></a>
+        </div>
+        <div class="scene-controls" hidden>
+            <button type="button" aria-label="Vis facaden" aria-pressed="true">01</button>
+            <button type="button" aria-label="Vis salonen" aria-pressed="false">02</button>
+            <button type="button" aria-label="Sæt på pause">Ⅱ</button>
+        </div>
+    </section>
+    <div class="salon-divider" id="salon">
+        <address>Vesterbrogade 175, 1800 Frederiksberg C</address>
+        <svg aria-hidden="true" width="32" height="32" viewBox="0 0 56 56" fill="currentColor">
+            <path d="M1 1 32 31Q37 37 46 38A9 9 0 1 1 37 47Q35 38 28 34L22 29Q13 21 1 1Z"/>
+            <path d="M55 1 24 31Q19 37 10 38A9 9 0 1 0 19 47Q21 38 28 34L34 29Q43 21 55 1Z"/>
+            <g fill="white">
+                <circle cx="10" cy="47" r="5.6"/>
+                <circle cx="46" cy="47" r="5.6"/>
+                <circle cx="28" cy="32" r="1.5"/>
+            </g>
+        </svg>
+    </div>
+    <section th:replace="~{fragments/products :: products}"></section>
+    <section id="priser" class="prices" aria-labelledby="price-title">
+        <div class="price-list">
+            <header>
+                <span>Stylezone Barbershop</span>
+                <h2 id="price-title">Priser</h2>
+            </header>
+            <dl>
+                <div>
+                    <dt>Herreklip</dt>
+                    <dd>300 kr.</dd>
+                </div>
+                <div>
+                    <dt>Herreklip med skæg
+                        <small>Skægtrimning +50 kr.</small>
+                    </dt>
+                    <dd>350 kr.</dd>
+                </div>
+            </dl>
+        </div>
+    </section>
+    <section th:replace="~{fragments/booking :: booking}"></section>
+    <section id="kontakt" aria-labelledby="contact-title">
+        <div class="contact-inner">
+            <header>
+                <h2 id="contact-title">Kontakt</h2>
+                <p>Moderne, stilsikker og billig herre- og dameklip i smukke lokaler udføres af frisør John Sarvari.</p>
+                <a class="login-btn" href="tel:+4551777755">Ring 51 77 77 55</a>
+            </header>
+            <div class="contact-details">
+                <div>
+                    <h3>Stylezone Frisørsalon</h3>
+                    <address>Vesterbrogade 175<br>1800 Frederiksberg C</address>
+                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Vesterbrogade+175+1800+Frederiksberg+C">Find vej ↗</a>
+                </div>
+                <div>
+                    <h3>Åbningstider</h3>
+                    <dl>
+                        <div><dt>Hverdage</dt><dd>10:00–18:30</dd></div>
+                        <div><dt>Lørdag</dt><dd>10:00–17:30</dd></div>
+                        <div><dt>Søndag</dt><dd>Lukket</dd></div>
+                    </dl>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+<footer th:replace="~{fragments/footer :: footer}"></footer>
 </body>
 </html>

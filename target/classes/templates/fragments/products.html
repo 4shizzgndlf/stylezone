@@ -1,0 +1,23 @@
+<section th:fragment="products" class="products" aria-labelledby="products-heading" aria-roledescription="karrusel">
+    <header>
+        <h2 id="products-heading">Udvalgte produkter</h2>
+        <div class="product-controls">
+            <button type="button" aria-label="Forrige produkter">←</button>
+            <span aria-live="polite" aria-atomic="true"></span>
+            <button type="button" aria-label="Næste produkter">→</button>
+        </div>
+    </header>
+    <div class="product-track">
+        <th:block th:fragment="cards">
+            <div th:each="item : ${catalog}" class="product-tile" th:data-category="${item.category}">
+                <a class="product" th:href="@{/shop/{id}(id=${item.id})}" th:data-description="${item.description}">
+                    <span class="packshot" th:classappend="|pack-${item.id}|" aria-hidden="true"></span>
+                    <strong th:text="${item.name}"></strong>
+                    <span th:text="|${item.price} kr.|"></span>
+                </a>
+                <button type="button" class="login-btn add-cart" th:aria-label="|Tilføj til kurv – ${item.name}|">Tilføj til kurv</button>
+            </div>
+        </th:block>
+    </div>
+    <a class="shop-link" th:href="@{/shop}">Se alle produkter →</a>
+</section>

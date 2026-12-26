@@ -10,31 +10,31 @@
     <!-- DESKTOP NAVIGATION -->
     <div class="navbar-links">
       <a th:href="@{/}" class="nav-link">Forside</a>
-      <a th:href="@{/priser}" class="nav-link">Priser</a>
-      <a th:href="@{/booking}" class="nav-link">Book tid</a>
       <a th:href="@{/shop}" class="nav-link">Shop</a>
-      <a th:href="@{/galleri}" class="nav-link">Galleri</a>
-      <a th:href="@{/om-os}" class="nav-link">Om os</a>
-      <a th:href="@{/kontakt}" class="nav-link">Kontakt</a>
+      <a th:href="@{/} + '#priser'" class="nav-link">Priser</a>
+      <a th:href="@{/} + '#booking'" class="nav-link">Book tid</a>
+      <a th:href="@{/} + '#kontakt'" class="nav-link">Kontakt</a>
     </div>
 
     <!-- LOGIN / LOGOUT -->
     <div class="navbar-actions">
 
       <div class="navbar-icons" aria-label="Hurtige genveje">
-        <a th:href="@{/cart}" class="nav-icon" aria-label="Indkøbskurv">
+        <button type="button" class="nav-icon cart-open" aria-label="Indkøbskurv" aria-haspopup="dialog">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M3 4h2l2.1 10.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 1.9-1.4L20 8H6.1" />
             <circle cx="9.5" cy="19" r="1" />
             <circle cx="17" cy="19" r="1" />
           </svg>
-        </a>
+          <span class="cart-count" hidden></span>
+        </button>
 
-        <a th:href="@{/account}" class="nav-icon" aria-label="Min konto">
+        <a th:href="@{/account}" class="nav-icon account-icon" aria-label="Min konto">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="8" r="3.5" />
             <path d="M4.5 20c.9-3.7 3.6-5.5 7.5-5.5s6.6 1.8 7.5 5.5" />
           </svg>
+          <span th:if="${adminView}" class="order-badge" th:data-count-url="@{/dashboard/orders/unread}" hidden></span>
         </a>
 
         <a th:href="@{/wishlist}" class="nav-icon" aria-label="Ønskeliste">
@@ -45,22 +45,27 @@
       </div>
 
       <!-- Show when NOT logged in -->
-      <a th:if="${session.user == null}"
+      <a th:if="${!signedIn}"
          th:href="@{/login}"
          class="login-btn">
         Log ind
       </a>
 
       <!-- Show when logged in -->
-      <a th:if="${session.user != null}"
-         th:href="@{/logout}"
-         class="login-btn logout-btn">
-        Log ud
-      </a>
+      <form th:if="${signedIn}" th:action="@{/logout}" method="post">
+        <button type="submit" class="login-btn logout-btn">Log ud</button>
+      </form>
 
     </div>
 
     <!-- MOBILE MENU BUTTON -->
+    <a th:if="${adminView}" th:href="@{/account}" class="nav-icon account-icon mobile-account" aria-label="Min konto">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="3.5"/>
+            <path d="M4.5 20c.9-3.7 3.6-5.5 7.5-5.5s6.6 1.8 7.5 5.5"/>
+        </svg>
+        <span class="order-badge" hidden></span>
+    </a>
     <button class="hamburger"
             id="hamburger"
             type="button"
@@ -76,28 +81,47 @@
   <div class="mobile-menu" id="mobileMenu">
 
     <a th:href="@{/}">Forside</a>
-    <a th:href="@{/priser}">Priser</a>
-    <a th:href="@{/booking}">Book tid</a>
     <a th:href="@{/shop}">Shop</a>
-    <a th:href="@{/galleri}">Galleri</a>
-    <a th:href="@{/om-os}">Om os</a>
-    <a th:href="@{/kontakt}">Kontakt</a>
+    <a th:href="@{/} + '#priser'">Priser</a>
+    <a th:href="@{/} + '#booking'">Book tid</a>
+    <a th:href="@{/} + '#kontakt'">Kontakt</a>
 
+    <button type="button" class="cart-open" aria-haspopup="dialog">Indkøbskurv <span class="cart-count"></span></button>
     <div class="mobile-login">
 
-      <a th:if="${session.user == null}"
+      <a th:if="${!signedIn}"
          th:href="@{/login}"
          class="login-btn">
         Log ind
       </a>
 
-      <a th:if="${session.user != null}"
-         th:href="@{/logout}"
-         class="login-btn logout-btn">
-        Log ud
-      </a>
+      <form th:if="${signedIn}" th:action="@{/logout}" method="post">
+        <button type="submit" class="login-btn logout-btn">Log ud</button>
+      </form>
 
     </div>
 
   </div>
+  <dialog class="cart-dialog" aria-labelledby="cart-heading">
+    <header>
+      <h2 id="cart-heading">Indkøbskurv (<span>0</span>)</h2>
+      <form method="dialog"><button aria-label="Luk kurven" autofocus>×</button></form>
+    </header>
+    <template id="cart-row">
+      <article class="cart-row">
+        <div class="packshot" aria-hidden="true"></div>
+        <div>
+          <h3></h3>
+          <p></p>
+          <span></span>
+          <button type="button">Fjern</button>
+        </div>
+      </article>
+    </template>
+    <div class="cart-items"></div>
+    <footer>
+      <div aria-live="polite">I alt <strong></strong></div>
+      <a class="login-btn" th:href="@{/checkout}" th:text="${signedIn} ? 'Fortsæt til betaling' : 'Log ind for at købe'"></a>
+    </footer>
+  </dialog>
 </nav>

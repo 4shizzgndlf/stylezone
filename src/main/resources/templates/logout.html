@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Log ud | Stylezone</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main class="account-panel">
+    <h1>Vil du logge ud?</h1>
+    <p>Du er logget ind som <strong th:text="${username}"></strong>.</p>
+    <form th:action="@{/logout}" method="post">
+        <button type="submit" class="login-btn">Log ud</button>
+    </form>
+    <a class="login-btn account-link" th:href="@{/}">Bliv logget ind</a>
+</main>
+</body>
+</html>

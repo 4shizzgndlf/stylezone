@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8">
+    <title>Stylezone</title>
+    <link rel="stylesheet" th:href="@{css/style.css}">
+    <script th:src="@{js/script.js}" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Sekuya&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+          rel="stylesheet">
+</head>
+<body id="top" class="account-page">
+<nav th:replace="fragments/navbar :: navbar"></nav>
+<main class="account-panel customer-account">
+    <h1>Min konto</h1>
+    <p role="status" th:if="${booked}">Din tid er reserveret.</p>
+    <p role="status" th:if="${cancelled == true}">Tiden er annulleret.</p>
+    <p role="alert" th:if="${cancelled == false}">Tiden kunne ikke annulleres. Den kan allerede være annulleret eller udløbet.</p>
+    <p>Logget ind som <strong th:text="${account.username}"></strong></p>
+    <a th:if="${account.admin}" th:href="@{/dashboard}">Vis brugere</a>
+    <section th:if="${account.admin}" id="salon-schedule">
+        <h2>Reserverede tider</h2>
+        <p th:if="${schedule.isEmpty()}">Der er ingen igangværende eller kommende reservationer.</p>
+        <div th:each="day : ${schedule}">
+            <h3 th:text="${day.key}"></h3>
+            <article th:each="reservation : ${day.value}">
+                <strong th:text="${reservation.visit.time}"></strong>
+                <div>
+                    <strong th:text="${reservation.customer}"></strong>
+                    <div th:text="${reservation.visit.treatment}"></div>
+                    <a th:if="${reservation.email}" th:href="|mailto:${reservation.email}|" th:text="${reservation.email}"></a>
+                    <form th:replace="~{fragments/cancel :: cancel(${reservation.visit}, ${reservation.customer})}"></form>
+                </div>
+            </article>
+        </div>
+    </section>
+    <section th:if="${account.admin}" id="all-orders" th:data-viewed="@{/dashboard/orders/viewed}"
+             th:data-token="${_csrf.token}">
+        <h2>Alle ordrer</h2>
+        <a hidden id="refresh-orders" href="#all-orders">Vis nye ordrer</a>
+        <p th:if="${allOrders.isEmpty()}">Der er ingen ordrer endnu.</p>
+        <details th:each="order : ${allOrders}" th:attr="data-unread=${order.unread ? order.number : null}">
+            <summary>
+                <span>
+                    <strong th:text="${order.number != null} ? |Ordre #${order.number}| : 'Tidligere ordre'"></strong>
+                    <b th:if="${order.unread}">Ny</b>
+                    <small th:text="${order.date}"></small>
+                </span>
+                <span><strong th:text="${order.total}"></strong><small th:text="${order.status}"></small></span>
+            </summary>
+            <div class="order-info">
+                <strong th:text="${order.username ?: 'Uden konto'}"></strong>
+                <div th:text="${order.email}"></div>
+                <ul><li th:each="line : ${order.lines}" th:text="${line}"></li></ul>
+            </div>
+        </details>
+    </section>
+    <h2>Mine kommende tider</h2>
+    <p th:if="${appointments.isEmpty()}">Du har ingen kommende tider.</p>
+    <article class="my-appointment" th:each="visit : ${appointments}">
+        <strong th:text="|${visit.date} kl. ${visit.time}|"></strong><br>
+        <span th:text="${visit.treatment}"></span>
+        <form th:replace="~{fragments/cancel :: cancel(${visit}, 'din tid')}"></form>
+    </article>
+    <a class="login-btn" th:href="@{/} + '#booking'">Book tid</a>
+    <section id="purchases">
+        <h2>Mine køb</h2>
+        <p th:if="${purchases.isEmpty()}">Du har ingen køb endnu.</p>
+        <a class="purchase-link" th:each="purchase : ${purchases}"
+           th:href="@{/account/orders/{id}(id=${purchase.number})}">
+            <span><strong th:text="|Ordre #${purchase.number}|"></strong>
+                <small th:text="${purchase.date}"></small></span>
+            <span th:text="|${purchase.total} →|"></span>
+        </a>
+    </section>
+</main>
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

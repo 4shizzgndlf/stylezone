@@ -1,0 +1,5 @@
+<form th:fragment="cancel(visit, customer)" class="cancel-booking"
+      th:action="@{/booking/{id}/cancel(id=${visit.id})}" method="post"
+      th:data-confirm="|Vil du annullere tiden ${visit.date} kl. ${visit.time} (${customer})?|">
+    <button type="submit">Annuller tid</button>
+</form>

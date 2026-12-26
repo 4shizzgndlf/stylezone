@@ -1,0 +1,52 @@
+body { background: white; color: #151515; }
+.shop { max-width: 1680px; margin: auto; padding: 0 4%; }
+.shop-intro { text-align: center; padding: clamp(32px, 5vw, 72px) 0 20px; }
+.shop h1 {
+    font-size: clamp(42px, 5vw, 72px);
+    font-weight: 500;
+    letter-spacing: -.05em;
+    margin: 0 0 20px;
+}
+.categories, .shop-tools, .shop-search, .shop-results {
+    display: flex;
+    align-items: center;
+}
+.categories { justify-content: center; gap: clamp(10px, 3vw, 42px); flex-wrap: wrap; }
+.categories button, .shop-tools button, .shop-tools select, .shop-search input {
+    font: inherit;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    color: inherit;
+    cursor: pointer;
+}
+.categories button { font-size: 15px; padding: 10px 0; border-bottom: 2px solid transparent; }
+.categories button[aria-pressed=true], .categories button:hover { border-color: currentColor; }
+.categories button[aria-pressed=true] { font-weight: 600; }
+.shop-tools {
+    border-block: 1px solid #dce1e6;
+    font-size: 14px;
+    gap: 24px;
+    min-height: 64px;
+}
+.shop-search { gap: 10px; margin-right: auto; }
+.shop-search input { cursor: text; min-width: 0; height: 44px; }
+.shop-results { color: #515960; gap: 12px; }
+.shop-results button { text-decoration: underline; text-underline-offset: 3px; }
+.shop-tools select { height: 44px; padding-right: 10px; font-weight: 500; }
+.shop .products { padding-top: 24px; }
+.shop-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 44px 14px; }
+.empty-shop { text-align: center; padding: 56px 12px; }
+@media (max-width: 1000px) {
+    .shop-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 740px) {
+    .categories button { font-size: clamp(12px, 3.4vw, 14px); }
+    .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 8px; }
+    .shop-tools { flex-wrap: wrap; gap: 0; justify-content: space-between; font-size: 13px; }
+    .shop-search { width: 100%; border-bottom: 1px solid #dce1e6; }
+    .shop-search input { flex: 1; }
+    .shop-results { gap: 6px; }
+    .shop-tools select { padding-right: 0; }
+}
+

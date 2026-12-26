@@ -1,0 +1,33 @@
+<section th:fragment="booking" id="booking" aria-labelledby="book-title" th:data-times="@{/booking/times}">
+    <div class="booking-inner">
+        <h2 id="book-title">Book tid</h2>
+        <p th:if="${unavailable}" role="alert">Tiden er ikke længere ledig. Vælg en ny tid.</p>
+        <form th:action="${signedIn} ? @{/booking/reserve} : @{/booking/login}"
+              th:method="${signedIn} ? 'post' : 'get'">
+            <div class="booking-options">
+                <label for="treatment">Behandling</label>
+                <select id="treatment" name="beard">
+                    <option value="false">Herreklip · 300 kr.</option>
+                    <option value="true">Herreklip med skæg · 350 kr.</option>
+                </select>
+                <p>30 minutter · Vesterbrogade 175</p>
+                <output id="selection" aria-live="polite">Vælg en dag og en tid</output>
+                <button th:if="${signedIn}" class="login-btn" type="submit" disabled>Reservér tid</button>
+                <a th:unless="${signedIn}" class="login-btn" th:href="@{/booking/login}">Log ind for at booke</a>
+                <a th:unless="${signedIn}" th:href="@{/register}">Opret bruger</a>
+            </div>
+            <div class="calendar">
+                <div class="week-nav">
+                    <button type="button" aria-label="Forrige uge" disabled>←</button>
+                    <strong aria-live="polite">Vælg dag</strong>
+                    <button type="button" aria-label="Næste uge" disabled>→</button>
+                </div>
+                <div class="days" role="group" aria-label="Vælg dag"></div>
+                <h3>Ledige tider</h3>
+                <div class="slots" role="group" aria-label="Vælg tid"></div>
+                <p role="status">Henter ledige tider …</p>
+                <button type="button" class="retry" hidden>Prøv igen</button>
+            </div>
+        </form>
+    </div>
+</section>

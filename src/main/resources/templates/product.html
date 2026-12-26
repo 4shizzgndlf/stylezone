@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="|${item.name} · Stylezone|"></title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/shop.css}">
+    <link rel="stylesheet" th:href="@{/css/product.css}">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap">
+    <script th:src="@{/js/script.js}" defer></script>
+    <script th:src="@{/js/product.js}" defer></script>
+</head>
+<body id="top">
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+<main class="product-page">
+    <nav class="crumbs" aria-label="Brødkrummesti">
+        <a th:href="@{/shop}">Shop</a> /
+        <a th:href="@{/shop(kategori=${item.category})}" th:text="${item.category}"></a> /
+        <span th:text="${item.name}"></span>
+    </nav>
+    <div class="product-layout">
+        <section class="gallery" aria-label="Produktbilleder">
+            <button type="button" class="gallery-main" aria-label="Forstør billede" aria-haspopup="dialog">
+                <span class="packshot" th:classappend="|pack-${item.id}|" role="img" th:aria-label="${item.name}"></span>
+                <span class="zoom-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="thumbnails">
+                <button type="button" aria-label="Vis produktfoto" aria-pressed="true">
+                    <span class="packshot" th:classappend="|pack-${item.id}|"></span>
+                </button>
+                <button type="button" aria-label="Vis miljøbillede" aria-pressed="false">
+                    <span class="packshot lifestyle" th:classappend="|pack-${item.id}|"></span>
+                </button>
+            </div>
+            <dialog aria-label="Forstørret produktbillede">
+                <form method="dialog"><button aria-label="Luk">×</button></form>
+                <div class="packshot" th:classappend="|pack-${item.id}|" role="img" th:aria-label="${item.name}"></div>
+            </dialog>
+        </section>
+        <section class="product-info">
+            <small th:text="|Stylezone · ${item.category}|"></small>
+            <h1 th:text="${item.name}"></h1>
+            <strong th:text="|${item.price} kr.|"></strong>
+            <p th:text="${item.description}"></p>
+            <form id="product-form" th:data-name="${item.name}" th:data-price="${item.price}" th:data-photo="|pack-${item.id}|">
+                <div class="quantity-line">
+                    <label for="quantity">Antal</label>
+                    <div class="stepper">
+                        <button type="button" aria-label="Fjern én">−</button>
+                        <input type="number" id="quantity" name="quantity" min="1" max="99" value="1" inputmode="numeric" required>
+                        <button type="button" aria-label="Tilføj én">+</button>
+                    </div>
+                </div>
+                <button type="submit" class="login-btn">Tilføj til kurv</button>
+                <div class="line-total">I alt <output for="quantity" th:text="|${item.price} kr.|"></output></div>
+                <p role="alert"></p>
+            </form>
+            <details>
+                <summary>Sådan bruger du produktet</summary>
+                <p th:text="${item.usage}"></p>
+            </details>
+            <details>
+                <summary>Afhentning i salonen</summary>
+                <p>Hent din ordre hos Stylezone på Vesterbrogade 175, 1800 Frederiksberg C.</p>
+                <a th:href="@{/} + '#kontakt'">Se åbningstider og find vej</a>
+            </details>
+        </section>
+    </div>
+    <section class="products">
+        <h2>Du vil måske også synes om</h2>
+        <div class="shop-grid">
+            <th:block th:replace="~{fragments/products :: cards}"></th:block>
+        </div>
+    </section>
+</main>
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

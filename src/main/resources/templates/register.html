@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8">
+    <title>Opret bruger | Stylezone</title>
+    <link rel="stylesheet" th:href="@{css/style.css}">
+    <script th:src="@{js/script.js}" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Sekuya&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+          rel="stylesheet">
+</head>
+<body id="top" class="account-page">
+<nav th:replace="fragments/navbar :: navbar"></nav>
+<main class="account-panel">
+    <h1>Opret bruger</h1>
+    <p role="alert" th:if="${error}" th:text="${error}"></p>
+    <form th:action="@{/register}" th:object="${form}" method="post">
+        <label for="firstName">Fornavn</label>
+        <input th:field="*{firstName}" autocomplete="given-name" maxlength="50" required>
+        <small role="alert" th:if="${#fields.hasErrors('firstName')}">Skriv dit fornavn (højst 50 tegn).</small>
+        <label for="lastName">Efternavn</label>
+        <input th:field="*{lastName}" autocomplete="family-name" maxlength="50" required>
+        <small role="alert" th:if="${#fields.hasErrors('lastName')}">Skriv dit efternavn (højst 50 tegn).</small>
+        <label for="email">E-mail</label>
+        <input th:field="*{email}" type="email" autocomplete="email" maxlength="100" required>
+        <small role="alert" th:if="${#fields.hasErrors('email')}">Skriv en gyldig e-mailadresse på højst 100 tegn.</small>
+        <label for="username">Brugernavn</label>
+        <input th:field="*{username}" autocomplete="username" minlength="3" maxlength="50" required aria-describedby="hint">
+        <small id="hint" th:attr="role=${#fields.hasErrors('username')} ? 'alert' : null">Vælg et brugernavn på 3–50 tegn uden mellemrum eller @. Brug bogstaver, tal, punktum, bindestreg eller understregning.</small>
+        <label for="password">Adgangskode (mindst 12 tegn)</label>
+        <input id="password" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="72" required>
+        <small role="alert" th:if="${#fields.hasErrors('password')}">Brug mindst 12 tegn og højst 72 byte. Nogle tegn fylder flere byte.</small>
+        <button class="login-btn" type="submit">Opret bruger</button>
+    </form>
+    <a class="login-btn account-link" th:href="@{/login}">Tilbage til login</a>
+</main>
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

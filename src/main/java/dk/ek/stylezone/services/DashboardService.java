@@ -1,10 +1,11 @@
 package dk.ek.stylezone.services;
 
-import dk.ek.stylezone.models.User;
+import dk.ek.stylezone.dtos.UserDto;
+import dk.ek.stylezone.mappers.UserMapper;
 import dk.ek.stylezone.repositories.UserRepository;
 import org.springframework.stereotype.Service;
 
-import java.util.Map;
+import java.util.List;
 
 @Service
 public class DashboardService {
@@ -14,7 +15,7 @@ public class DashboardService {
         this.repo = repo;
     }
 
-    public Map<Integer, User> getAllUsers(){
-        return repo.findAll();
+    public List<UserDto> getAllUsers() {
+        return repo.findAll().stream().map(UserMapper::toDto).toList();
     }
 }

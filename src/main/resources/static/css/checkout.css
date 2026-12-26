@@ -1,0 +1,26 @@
+#checkout { max-width: 1080px; margin: auto; padding: 48px 5% 88px; color: #151515; }
+#checkout h1 { font-size: clamp(38px, 5vw, 64px); letter-spacing: -.05em; font-weight: 500; margin: 0 0 32px; }
+#checkout h2 { font-size: 21px; margin: 0 0 20px; }
+#checkout h3 { font-size: 16px; margin: 0 0 5px; }
+.order-layout { display: grid; grid-template-columns: 1.6fr 1fr; gap: 24px; align-items: start; }
+.order-layout > * { background: white; padding: clamp(18px, 3vw, 36px); }
+.order-item:not([hidden]) { display: grid; grid-template-columns: 25% 1fr auto; gap: 14px; padding: 22px 0; border-top: 1px solid #dce1e6; }
+.order-item > div:last-child { display: grid; align-content: space-between; justify-items: end; }
+.order-item .packshot { align-self: start; }
+.quantities { display: flex; align-items: center; gap: 6px; margin-top: 14px; }
+.order-item button { color: inherit; background: none; border: 0; cursor: pointer; font-size: 14px; padding: 0; }
+.quantities button { width: 34px; height: 34px; border: 1px solid #dce1e6; font-size: 18px; }
+.quantities output { min-width: 20px; text-align: center; }
+#checkout a, .remove { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+#checkout a { display: inline-block; margin-top: 18px; }
+.order-total { display: flex; justify-content: space-between; padding: 22px 0; border-top: 1px solid #dce1e6; }
+#checkout p { line-height: 1.65; }
+#checkout small { color: #515960; }
+#buy { width: 100%; margin-bottom: 12px; }
+#checkout button:disabled { opacity: .4; cursor: default; }
+#payment-message { background: white; padding: 18px; border-left: 3px solid #151515; }
+@media (max-width: 760px) {
+    .order-layout { grid-template-columns: 1fr; }
+    .order-item:not([hidden]) { gap: 8px; font-size: 14px; }
+    #checkout { padding: 28px 4%; }
+}

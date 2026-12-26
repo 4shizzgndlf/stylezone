@@ -1,22 +1,29 @@
 package dk.ek.stylezone.models;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = "users")
 public class User {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
     private String username;
     private String email;
     private String password;
     private String firstName;
     private String lastName;
-    private String created_at;
+    @org.hibernate.annotations.CreationTimestamp
+    @Column(name = "created_at", updatable = false)
+    private LocalDateTime createdAt;
 
-    public User(int i, String u, String e, String p, String fN, String lN, String cA) {
-        id = i;
-        username = u;
-        email = e;
-        password = p;
-        firstName = fN;
-        lastName = lN;
-        created_at = cA;
+    public User() {
     }
 
     public int getId() {
@@ -43,8 +50,8 @@ public class User {
         return lastName;
     }
 
-    public String getCreated_at() {
-        return created_at;
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
     }
 
     public void setId(int id) {
@@ -69,9 +76,5 @@ public class User {
 
     public void setLastName(String lastName) {
         this.lastName = lastName;
-    }
-
-    public void setCreated_at(String created_at) {
-        this.created_at = created_at;
     }
 }

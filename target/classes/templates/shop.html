@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Shop | Stylezone</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/shop.css}">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap">
+    <script th:src="@{/js/script.js}" defer></script>
+    <script th:src="@{/js/shop.js}" defer></script>
+</head>
+<body id="top">
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+<main class="shop">
+    <div class="shop-intro">
+        <h1>Shop</h1>
+        <div class="categories" role="group" aria-label="Produktkategori">
+            <button type="button" aria-pressed="true" value="">Alle produkter</button>
+            <button type="button" aria-pressed="false" value="Styling">Styling</button>
+            <button type="button" aria-pressed="false" value="Hårpleje">Hårpleje</button>
+            <button type="button" aria-pressed="false" value="Skægpleje">Skægpleje</button>
+        </div>
+    </div>
+    <div class="shop-tools">
+        <label class="shop-search">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+            </svg>
+            <input type="search" aria-label="Søg efter produkter" placeholder="Søg efter produkter">
+        </label>
+        <div class="shop-results">
+            <span role="status"></span>
+            <button type="button" id="clear-filters" hidden>Nulstil</button>
+        </div>
+        <select aria-label="Sortér produkter">
+            <option value="default">Anbefalet</option>
+            <option value="low">Pris · lav til høj</option>
+            <option value="high">Pris · høj til lav</option>
+            <option value="az">Navn · A–Å</option>
+            <option value="za">Navn · Å–A</option>
+        </select>
+    </div>
+    <div class="products">
+        <div class="shop-grid">
+            <th:block th:replace="~{fragments/products :: cards}"></th:block>
+        </div>
+        <p class="empty-shop" hidden>Ingen produkter matcher dit valg. Prøv en anden søgning eller kategori.</p>
+    </div>
+</main>
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

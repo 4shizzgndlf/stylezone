@@ -1,1 +1,4 @@
+dk\ek\stylezone\InitDataTests.class
+dk\ek\stylezone\SandboxSmokeTest.class
 dk\ek\stylezone\StylezoneApplicationTests.class
+dk\ek\stylezone\services\CheckoutServiceTest.class

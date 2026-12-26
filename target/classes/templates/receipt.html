@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ordrebekræftelse | Stylezone</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script th:src="@{/js/script.js}" defer></script>
+</head>
+<body>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+<main class="account-panel receipt">
+    <h1>Ordrebekræftelse</h1>
+    <p>Tak for dit køb. Vi har modtaget din betaling.</p>
+    <h2 th:text="|Ordre #${receipt.number}|"></h2>
+    <p th:text="${receipt.date}"></p>
+    <p th:if="${receipt.email}" th:text="${receipt.email}"></p>
+    <ul>
+        <li th:each="line : ${receipt.lines}" th:text="${line}"></li>
+    </ul>
+    <p class="receipt-total">Betalt i alt <strong th:text="${receipt.total}"></strong></p>
+    <h2>Afhentning i salonen</h2>
+    <p>Stylezone Frisørsalon<br>Vesterbrogade 175, 1800 Frederiksberg C</p>
+    <a class="login-btn" th:href="@{/account} + '#purchases'">Tilbage til konto</a>
+</main>
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

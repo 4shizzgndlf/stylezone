@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf" th:content="${_csrf.token}">
+    <title>Betaling | Stylezone</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/checkout.css}">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap">
+    <script th:src="@{/js/checkout.js}" defer></script>
+    <script th:src="@{/js/script.js}" defer></script>
+</head>
+<body id="top">
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+<main id="checkout" th:data-session="@{/checkout/session}" th:data-status="@{/checkout/status}"
+      th:data-orders="@{/account/orders/}">
+    <h1>Betaling</h1>
+    <p id="payment-message" role="status" hidden></p>
+    <a th:if="${param.session_id}" th:href="@{/account} + '#purchases'">Se mine køb</a>
+    <div class="order-layout">
+        <section>
+            <h2>Din ordre</h2>
+            <p id="empty-cart" hidden>Din kurv er tom.</p>
+            <article th:each="product : ${catalog}" class="order-item" hidden
+                     th:data-id="${product.id}" th:data-price="${product.price}">
+                <div class="packshot" th:classappend="|pack-${product.id}|"></div>
+                <div>
+                    <h3 th:text="${product.name}"></h3>
+                    <small th:text="|${product.price} kr. pr. stk.|"></small>
+                    <div class="quantities">
+                        <button type="button" th:aria-label="|Én mindre af ${product.name}|">−</button>
+                        <output></output>
+                        <button type="button" th:aria-label="|Én mere af ${product.name}|">+</button>
+                    </div>
+                </div>
+                <div>
+                    <strong></strong>
+                    <button class="remove" type="button" th:aria-label="|Fjern ${product.name}|">Fjern</button>
+                </div>
+            </article>
+            <a th:href="@{/shop}">← Tilbage til shoppen</a>
+        </section>
+        <aside>
+            <h2>Ordreoversigt</h2>
+            <p>Afhentning i salonen<br>Vesterbrogade 175, 1800 Frederiksberg C</p>
+            <div class="order-total" aria-live="polite">I alt <strong></strong></div>
+            <button type="button" class="login-btn" id="buy" disabled>Køb nu</button>
+            <small>Du betaler med kort hos Stripe.</small>
+        </aside>
+    </div>
+</main>
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

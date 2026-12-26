@@ -1,18 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta charset="UTF-8">
     <title>Title</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-<h1>Users: </h1>
+<a th:href="@{/account}">Min konto</a>
+<h1>Brugere</h1>
 <div th:each="user : ${users}">
     <div th:text="${user.id}"></div>
     <div th:text="${user.username}"></div>
     <div th:text="${user.firstName + ' ' + user.lastName}"></div>
     <div th:text="${user.email}"></div>
-    <div th:text="${user.password}"></div>
-    <div th:text="${user.created_at}"></div>
+    <div th:text="${user.createdAt}"></div>
 </div>
 </body>
 </html>
